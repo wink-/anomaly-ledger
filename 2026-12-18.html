@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Anomaly Ledger — December 18, 2026</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f6f3ec;
+    color: #1a1712;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  .paper {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 30px 56px;
+    background: #fdfcf7;
+    border-left: 1px solid #d9d2c0;
+    border-right: 1px solid #d9d2c0;
+  }
+  a { color: #7a1f1f; text-decoration: none; border-bottom: 1px dotted #7a1f1f; }
+  a:hover { border-bottom-style: solid; }
+  /* Masthead */
+  .masthead { text-align: center; border-bottom: 4px double #1a1712; padding-bottom: 14px; }
+  .masthead .kicker {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: #7a1f1f; margin: 0 0 6px;
+  }
+  .masthead h1 {
+    margin: 0; font-size: clamp(34px, 7vw, 64px); font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; line-height: 1.05;
+  }
+  .masthead .motto { font-style: italic; color: #5a5344; margin: 8px 0 0; font-size: 14px; }
+  .dateline {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px;
+    border-bottom: 1px solid #1a1712; padding: 8px 2px;
+    font-size: 12.5px; text-transform: uppercase; letter-spacing: 1px; color: #3d382e;
+  }
+  /* Lead */
+  .lead { padding: 22px 0 10px; border-bottom: 1px solid #c9c1ac; }
+  .lead .section-label, section > h2 {
+    font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #7a1f1f;
+    border-top: 3px solid #1a1712; display: inline-block; padding-top: 4px; margin: 0 0 10px;
+  }
+  .lead h2 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.15; margin: 4px 0 8px; font-weight: 700; }
+  .deck { font-size: 19px; font-style: italic; color: #453f33; margin: 0 0 14px; line-height: 1.45; }
+  .lead .body { column-count: 2; column-gap: 34px; column-rule: 1px solid #d9d2c0; }
+  .lead .body p { margin: 0 0 12px; }
+  .dropcap::first-letter {
+    float: left; font-size: 52px; line-height: 0.86; padding: 4px 8px 0 0; font-weight: 700; color: #7a1f1f;
+  }
+  /* Stats box */
+  .stats {
+    border: 2px solid #1a1712; padding: 14px 16px; margin: 18px 0 6px;
+    font-size: 13.5px; background: #f6f3ec;
+  }
+  .stats h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+  .stats ul { margin: 0; padding: 0; list-style: none; column-count: 3; column-gap: 24px; }
+  .stats li { padding: 2px 0; break-inside: avoid; }
+  .stats strong { font-size: 15px; }
+  /* Sections */
+  section { margin-top: 26px; }
+  section > h2 { font-size: 15px; margin-bottom: 14px; display: block; }
+  .stories { column-count: 3; column-gap: 30px; column-rule: 1px solid #d9d2c0; }
+  .story { break-inside: avoid; margin: 0 0 20px; padding-bottom: 14px; border-bottom: 1px solid #e3ddcb; }
+  .story:last-child { border-bottom: none; }
+  .story h3 { font-size: 19px; line-height: 1.25; margin: 0 0 4px; }
+  .story .src { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; color: #7a1f1f; margin: 0 0 8px; }
+  .story p { margin: 0 0 10px; font-size: 14.5px; }
+  .story blockquote {
+    margin: 8px 0 10px; padding: 6px 12px; border-left: 3px solid #7a1f1f;
+    font-style: italic; color: #453f33; font-size: 14px;
+  }
+  .why {
+    font-size: 13px; background: #f0ecdf; padding: 8px 10px; border: 1px solid #d9d2c0;
+  }
+  .why strong { text-transform: uppercase; font-size: 11px; letter-spacing: 1.5px; color: #7a1f1f; }
+  .why p { margin: 4px 0 0; }
+  /* Bulletin list */
+  .bulletin { margin: 0; padding: 0 0 0 18px; }
+  .bulletin li { margin: 0 0 8px; font-size: 14px; break-inside: avoid; }
+  /* Footer */
+  footer {
+    margin-top: 34px; border-top: 4px double #1a1712; padding-top: 12px;
+    font-size: 12.5px; color: #5a5344;
+  }
+  footer p { margin: 0 0 8px; }
+  @media (max-width: 920px) {
+    .paper { padding: 20px 16px 40px; }
+    .lead .body, .stories { column-count: 1; }
+    .stats ul { column-count: 2; }
+  }
+  @media (max-width: 560px) {
+    .stats ul { column-count: 1; }
+  }
+  @media print {
+    body { background: #fff; font-size: 11.5pt; }
+    .paper { max-width: none; border: none; background: #fff; padding: 0; }
+    .story, .stats li, .bulletin li { break-inside: avoid; }
+    a { color: #1a1712; border-bottom: none; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #555; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <header class="masthead">
+    <p class="kicker">A Daily Review of What Changed Across Anomaly on GitHub</p>
+    <h1>The Anomaly Ledger</h1>
+    <p class="motto">For whatever you build.</p>
+    <div class="dateline">
+      <span>Thursday Edition — December 18, 2026</span>
+      <span>Coverage: Dec 18, 01:41 UTC → Dec 19, 01:41 UTC (last 24 hours)</span>
+      <span>Published from the Oracle Newsroom · <a href="https://github.com/anomalyco">github.com/anomalyco</a></span>
+    </div>
+  </header>
+
+  <div class="lead">
+    <span class="section-label">Lead Story</span>
+    <h2>OpenCode 2.6.4 Ships: the Sessions Sidebar Returns, and the Plugin Platform Grows Teeth</h2>
+    <p class="deck">The flagship coding agent cut its first release of the window — then spent the rest of the day on a 476-commit performance and plugin-architecture campaign, pinning 35 different Rune builds along the way.</p>
+    <div class="body">
+      <p class="dropcap">OpenCode published <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.4">v2.6.4</a> at 11:30 UTC, headlined by the return of a configurable sessions sidebar: <em>"Sessions sidebar is back and consolidated"</em> — top tabs or a sidebar, grouped by project or by status, with shared sections, pins, and a new Hide action replacing Archive (<a href="https://github.com/anomalyco/opencode/pull/72596">#72596</a>, <a href="https://github.com/anomalyco/opencode/pull/72607">#72607</a>, <a href="https://github.com/anomalyco/opencode/pull/72669">#72669</a>). OpenCode Web broadened its browser support to Safari and iOS 17.4+, Firefox 112+, and Chrome/Edge 114+ (<a href="https://github.com/anomalyco/opencode/pull/72249">#72249</a>), and the desktop model picker became a unified Favorites/Recent/catalog view by default (<a href="https://github.com/anomalyco/opencode/pull/72366">#72366</a>).</p>
+      <p>The quiet blockbuster is the plugin story: <em>"Desktop expands its experimental GUI plugin SDK with zero-build TypeScript and JSX, new slots and menus, <code>ui.canvas</code>, <code>ui.chart</code>, six new widgets, and WGSL shaders and color filters"</em> (<a href="https://github.com/anomalyco/opencode/pull/72499">#72499</a>). Core also now truncates long tool outputs from the middle by default, compresses <code>/api/event</code> streams with gzip, and serves conditional 304 revalidation on catalog endpoints.</p>
+      <p>After the release, the <code>dev</code> branch absorbed 476 commits: a sustained desktop performance push (FxHash, stack buffers, VecDeque queues) interleaved with a systematic plugin-isolation refactor — new <code>PluginBootHost</code>, <code>PluginLifecycleHost</code>, <code>PluginSourcesHost</code>, <code>PluginFsNetHost</code>, and <code>PluginDormancyHost</code> boundaries, plus extracted <code>opencode-feature-plugin-boot</code> and <code>-dormancy</code> crates.</p>
+    </div>
+    <div class="stats">
+      <h3>The Day in Numbers (verified via GitHub API)</h3>
+      <ul>
+        <li><strong>110</strong> public repos scanned; <strong>23</strong> pushed in the window</li>
+        <li><strong>1,275</strong> commits on default branches</li>
+        <li><strong>1,276</strong> PRs opened · <strong>1,134</strong> merged · <strong>128</strong> closed unmerged</li>
+        <li><strong>518</strong> issues opened · <strong>759</strong> issues closed</li>
+        <li><strong>8</strong> releases (6 stable, 2 prerelease)</li>
+        <li><strong>0</strong> new repositories</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <h2>Top Stories</h2>
+    <div class="stories">
+
+      <article class="story">
+        <h3>Darkline Reaches 1.0 — and Picks a License</h3>
+        <p class="src">Darkline · <a href="https://github.com/anomalyco/darkline/releases/tag/v1.0.0">v1.0.0</a></p>
+        <p>The free, native PDF reader and editor published its first stable release at 20:13 UTC, bringing <em>"copy or save embedded images from page context menu"</em> (<a href="https://github.com/anomalyco/darkline/pull/397">#397</a>) and sequential fat-LTO macOS builds (<a href="https://github.com/anomalyco/darkline/pull/401">#401</a>). The repo also added MIT and Apache-2.0 license files (<a href="https://github.com/anomalyco/darkline/pull/423">#423</a>) and cut two internal iOS TestFlight betas during the window.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>A 1.0 tag plus dual licensing is a maturity signal, not just a version number: it invites downstream embedding and redistribution, and the iOS betas hint a mobile front is already in flight.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Rune Runs a 348-Commit Speed and Accessibility Campaign</h3>
+        <p class="src">Rune · <code>dev</code> branch</p>
+        <p>The native UI framework merged 348 commits on its default branch: 166 performance, 110 fixes, and 57 features. The perf work targets allocation churn (FxHash maps, stack buffers, VecDeque queues), GPU submission, and text layout. The accessibility story is just as big: Linux AT-SPI Table (<a href="https://github.com/anomalyco/rune/pull/9686">#9686</a>), Hypertext, and Collection interfaces landed alongside a UIA change that defaults Document-only FrameworkId to Chrome so NVDA browse mode works (<a href="https://github.com/anomalyco/rune/pull/9751">#9751</a>). WebGPU handover got timeout hardening (<a href="https://github.com/anomalyco/rune/pull/9986">#9986</a>), and old NVIDIA Kepler GPUs are kept on the CPU renderer rather than failing under automatic NVK handover.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Rune is the substrate under OpenCode Desktop, anomaly-rune-ui, and our lab's Rune work; its fixes arrive downstream within hours — OpenCode Desktop bumped its Rune pin 35 times today.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Gemini Helium Debuts in the Catalog — and Becomes a Default</h3>
+        <p class="src">models.dev + OpenCode</p>
+        <p>models.dev absorbed 142 commits, overwhelmingly automated provider-catalog syncs, but with real news mixed in: <em>"google: add Gemini Helium"</em> (<a href="https://github.com/anomalyco/models.dev/pull/17160">#17160</a>) and <em>"feat(opencode): add Gemini Helium"</em> (<a href="https://github.com/anomalyco/models.dev/pull/17196">#17196</a>). Hours later, OpenCode core made it official: <em>"feat(core): make Gemini Helium the Google AI plan default"</em> (<a href="https://github.com/anomalyco/opencode/pull/73058">#73058</a>). models.dev also retired Step 5 Preview, capped Mistral 5 Flash/Nano output at 256,000 tokens, and added MiniMax M3.1 Flash models on Fireworks.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>models.dev is the org's shared source of model truth — when a model lands there and then flips a default in OpenCode the same day, the catalog-to-product pipeline is running at daily-driver speed.</p></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>OpenCode &amp; Rune</h2>
+    <div class="stories">
+
+      <article class="story">
+        <h3>Inside the Post-Release Sprint: Plugin Walls Go Up</h3>
+        <p class="src">OpenCode · <code>dev</code> branch</p>
+        <p>The day's 476 post-release commits repeatedly carve plugin behavior behind host traits: <em>"isolate plugin sources behind PluginSourcesHost"</em> (<a href="https://github.com/anomalyco/opencode/pull/73301">#73301</a>), <em>"PluginFsNetHost"</em> (<a href="https://github.com/anomalyco/opencode/pull/73299">#73299</a>), <em>"PluginLifecycleHost"</em> (<a href="https://github.com/anomalyco/opencode/pull/73277">#73277</a>), <em>"PluginDormancyHost"</em> (<a href="https://github.com/anomalyco/opencode/pull/73248">#73248</a>), and <em>"PluginBootHost"</em> (<a href="https://github.com/anomalyco/opencode/pull/73228">#73228</a>), with dedicated feature crates spun out alongside. Meanwhile 35 <code>chore(desktop): bump rune pin</code> commits tracked Rune's own firehose.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Isolation boundaries are prerequisites for sandboxed, independently-versioned plugins — the architecture work that makes the SDK expansion of 2.6.4 safe to build on.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>opencode-drive 3.1.0 Records Rune Apps Natively</h3>
+        <p class="src">opencode-drive · releases 3.0.1 → 3.1.0</p>
+        <p>The GUI-driving tool shipped two version bumps in the window: <em>"bundle video in replays and use Rune native video recording for gui()"</em> (<a href="https://github.com/anomalyco/opencode-drive/pull/205">#205</a>) and <em>"accept Rune's unified model picker in the gui startup wait"</em> (<a href="https://github.com/anomalyco/opencode-drive/pull/203">#203</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>drive tracking Rune's internals within hours — including the brand-new model picker — shows the org's GUI-testing harness is kept in lockstep with the framework it tests.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>OpenCode Core Adopts Tear for Simulation Testing</h3>
+        <p class="src">OpenCode ↔ Tear</p>
+        <p>OpenCode core landed five consecutive <em>"Tear models"</em> commits — session-history (<a href="https://github.com/anomalyco/opencode/pull/73163">#73163</a>), location-lifecycle (<a href="https://github.com/anomalyco/opencode/pull/73162">#73162</a>), interactions (<a href="https://github.com/anomalyco/opencode/pull/73161">#73161</a>), plugin-config (<a href="https://github.com/anomalyco/opencode/pull/73160">#73160</a>), and event-bus (<a href="https://github.com/anomalyco/opencode/pull/73159">#73159</a>) — while Tear itself hardened its engine: shared-memory locking during <code>det exec</code> (<a href="https://github.com/anomalyco/tear/pull/251">#251</a>), bounded PCT depth (<a href="https://github.com/anomalyco/tear/pull/254">#254</a>), and shrink-work limits (<a href="https://github.com/anomalyco/tear/pull/120">#120</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Deterministic simulation is migrating from a standalone product into the flagship's own test infrastructure — cross-pollination the lab's evaluation harnesses can learn from.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>OpenCode Mobile Cuts iOS v0.572.0</h3>
+        <p class="src">opencode-mobile · <a href="https://github.com/anomalyco/opencode-mobile/releases/tag/ios/v0.572.0">ios/v0.572.0</a></p>
+        <p>The mobile app published <a href="https://github.com/anomalyco/opencode-mobile/releases/tag/ios/v0.572.0">iOS v0.572.0</a> at 00:08 UTC — <em>"eliminate async @MainActor teardown deadlock and drawer settle flake"</em> (<a href="https://github.com/anomalyco/opencode-mobile/pull/31">#31</a>) — on top of ~20 commits fixing voice races, ShareSender Retry-After overflow, and O(n²) scans.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>A nightly-ish release cadence with concurrency-hardening fixes suggests the mobile client is past the feature-sprint phase and into reliability hardening.</p></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Tools &amp; Libraries</h2>
+    <div class="stories">
+
+      <article class="story">
+        <h3>OpenTUI v0.9.19: Borders Learn Per-Side Style</h3>
+        <p class="src">OpenTUI · <a href="https://github.com/anomalyco/opentui/releases/tag/v0.9.19">v0.9.19</a></p>
+        <p>The TUI library released <a href="https://github.com/anomalyco/opentui/releases/tag/v0.9.19">v0.9.19</a> with per-side border styles and colors: <em>"A double line over a single frame needed two nested boxes, and nested boxes cannot share a corner cell."</em> <code>Box</code> now takes <code>borderTopStyle</code>/<code>borderTopColor</code>-style props named after CSS, so compiled CSS maps directly, and embedded terminals can inherit the host palette via <code>setDefaultColors</code>.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Per-side borders unblock denser, CSS-like TUI design without nested-box workarounds — a small API with outsized layout consequences for terminal frontends.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Thorn 0.3.8 Makes Build Steps Language-Agnostic</h3>
+        <p class="src">Thorn · <a href="https://github.com/anomalyco/thorn/releases/tag/v0.3.8">v0.3.8</a></p>
+        <p>The Blood-written package manager released <a href="https://github.com/anomalyco/thorn/releases/tag/v0.3.8">0.3.8</a>: <em>"a recipe step with <code>network: true</code> can fetch whatever it needs, which replaces the built-in cargo, go and bun vendoring,"</em> with fetch outputs pinned in <code>thorn.lock</code>. The homebrew tap shipped it the same morning (<a href="https://github.com/anomalyco/homebrew-tap">homebrew-tap</a>, also delivering opencode-v2 2.6.4); thorn-packages added pcre2 and haproxy; casket was pinned to its rebased network branch.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Dropping hard-coded vendoring turns Thorn into a general-purpose, lockfile-pinned build orchestrator — and the tap + registry refreshed in the same window shows the distribution chain moving in lockstep.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Psychoscript 0.10.3 Fixes JS Behavior on Labeled Values</h3>
+        <p class="src">Psychoscript · release 0.10.3</p>
+        <p>The confined JavaScript runtime cut 0.10.3 after fixing <em>"Promise combinators, Promise/Map callbacks, Array.fromAsync, and callback built-ins"</em> (<a href="https://github.com/anomalyco/psychoscript/pull/417">#417</a>), plus <code>Array.prototype.sort</code>/<code>toSorted</code> (<a href="https://github.com/anomalyco/psychoscript/pull/416">#416</a>) and labeled iterator protocol support (<a href="https://github.com/anomalyco/psychoscript/pull/418">#418</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Psychoscript powers Baku's tool-calling scripts; every semantic fix here tightens the correctness floor for agent-written programs running in confinement.</p></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Releases &amp; PRs — the Bulletin</h2>
+    <div class="stories">
+      <article class="story">
+        <ul class="bulletin">
+          <li><strong>Hex</strong> — prepared 3.9.1 (<a href="https://github.com/anomalyco/hex/pull/4179">#4179</a>); fixed Windows hanging on "Enabling…" by transcribing on CPU when Vulkan lists no GPU (<a href="https://github.com/anomalyco/hex/pull/4174">#4174</a>); added <code>hex meetings import</code> for audio files (<a href="https://github.com/anomalyco/hex/pull/4170">#4170</a>).</li>
+          <li><strong>Nightmail</strong> — Rust gateway rollout continued: R2 (<a href="https://github.com/anomalyco/nightmail/pull/1385">#1385</a>), R3 receiving/mailbox (<a href="https://github.com/anomalyco/nightmail/pull/1387">#1387</a>), and R4 remaining read-only endpoints (<a href="https://github.com/anomalyco/nightmail/pull/1390">#1390</a>) merged, with dual-accept of inbound MX during legacy migration (<a href="https://github.com/anomalyco/nightmail/pull/1388">#1388</a>).</li>
+          <li><strong>Baku</strong> — headless Blender farm now rents GPU render lanes through declarative providers and scoped leases (<a href="https://github.com/anomalyco/baku/pull/363">#363</a>) and runs Linux farm workers under container seccomp with assigned NVIDIA GPUs (<a href="https://github.com/anomalyco/baku/pull/372">#372</a>).</li>
+          <li><strong>Wrath</strong> — home-automation research added a unified daily energy contract and Sunrun integration (<a href="https://github.com/anomalyco/wrath/pull/120">#120</a>) plus an iOS app target with QR-code pairing (<a href="https://github.com/anomalyco/wrath/pull/116">#116</a>).</li>
+          <li><strong>Browse</strong> — four fixes, including waiting briefly for still-moving click targets (<a href="https://github.com/anomalyco/browse/pull/616">#616</a>) and removing its entry from the Windows user PATH on uninstall (<a href="https://github.com/anomalyco/browse/pull/609">#609</a>).</li>
+          <li><strong>Deadbolt</strong> — pinned frame IDs in Remove/RotateRecovery <em>"against retroactive fraud-proof erasure"</em> (<a href="https://github.com/anomalyco/deadbolt/pull/499">#499</a>).</li>
+          <li><strong>Isocast</strong> — the OBS alternative stayed quiet on merges but has two open PRs: WGSL shader ABI-1 filters/transitions (<a href="https://github.com/anomalyco/isocast/pull/352">#352</a>) and scenes-as-code with spring transitions (<a href="https://github.com/anomalyco/isocast/pull/351">#351</a>).</li>
+          <li><strong>Anomaly-rune-ui</strong> — the shared UI component library bumped its Rune pin twice (<a href="https://github.com/anomalyco/anomaly-rune-ui">commits</a>), chasing Rune's dev branch.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Upstream Watch for Our Lab</h2>
+    <div class="stories">
+
+      <article class="story">
+        <h3>Plugin SDK Contract 1.22 Is a Test Gate for Proofkit</h3>
+        <p>The GUI plugin SDK expansion (<a href="https://github.com/anomalyco/opencode/pull/72499">#72499</a>) added zero-build <code>.js/.jsx/.ts/.tsx</code> entrypoints, new slots (<code>composer.before</code>, <code>composer.toolbar</code>, <code>titlebar.end</code>), <code>session.row</code> and <code>composer.add</code> menus, nine new UI nodes, cross-plugin registries, confined 64 MiB storage, and scoped command permissions — plus previously unrendered slots now wired. Any lab plugin targeting the Desktop GUI SDK should re-verify against 2.6.4 before its next promotion.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Contract bumps are exactly when dormant plugins break silently; the release even fixed a stale-contract crash in the bundled Review plugin (<a href="https://github.com/anomalyco/opencode/pull/72763">#72763</a>).</p></div>
+      </article>
+
+      <article class="story">
+        <h3>The Sidebar Rebuild Touches Sidebar-Dividers</h3>
+        <p>The sessions sidebar returned as a consolidated, sections-first system (<a href="https://github.com/anomalyco/opencode/pull/72596">#72596</a>, <a href="https://github.com/anomalyco/opencode/pull/72607">#72607</a>) with unified section blocks, folding, pins, and a new Hide model replacing Archive (<a href="https://github.com/anomalyco/opencode/pull/72669">#72669</a>). The sidebar-dividers plugin should be checked against the new list layout and section rendering, and 476 further <code>dev</code>-branch commits are still landing daily.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Upstream now natively does section grouping and folding — our plugin must either complement the new primitives or risk duplicating (or fighting) them.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Rune Pin Velocity Is the rune-factory Signal</h3>
+        <p>OpenCode Desktop bumped its Rune pin 35 times in one day; anomaly-rune-ui bumped twice. Rune also gained motion features (<a href="https://github.com/anomalyco/rune/pull/9586">#9586</a>: Drawer, fling commits), Markdown-stream code views (<a href="https://github.com/anomalyco/rune/pull/9841">#9841</a>), and headless table/number-pad uplifts. rune-factory should re-pin and re-run its eval against the latest <code>dev</code> SHA it targets.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Pin-frozen Rune builds go stale within hours at this velocity; the lab's promote gate should treat a Rune SHA bump as a routine, scripted dependency refresh.</p></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>What to Watch</h2>
+    <div class="stories">
+      <article class="story">
+        <ul class="bulletin">
+          <li><strong>Plugin-host isolation</strong> on OpenCode <code>dev</code> — the PluginBoot/Lifecycle/Sources/FsNet/Dormancy host split looks like the runway toward sandboxed plugin processes; watch for a follow-up release.</li>
+          <li><strong>Darkline iOS</strong> — two TestFlight betas cut inside six hours; a public iOS release would be the next milestone after 1.0.</li>
+          <li><strong>Nightmail</strong> — R4 closed out the read-only endpoint set; the natural next step is write-path endpoints in the Rust gateway.</li>
+          <li><strong>Isocast</strong> — WGSL shader filters (PR <a href="https://github.com/anomalyco/isocast/pull/352">#352</a>) pending merge would add GPU effects to the OBS alternative.</li>
+          <li><strong>OpenCode Web on Safari/Firefox</strong> — wider browser support will pull in new classes of bug reports; watch the issue tracker (246 issues opened across the org today).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Method.</strong> Compiled read-only from the GitHub REST API for <a href="https://github.com/anomalyco">anomalyco</a> (110 public repos, sorted by push date). Commit counts cover default branches of the 23 repos pushed during the window; PR and issue counts are derived from complete pagination of items updated in the window, so opens, merges, and closes within it are exact. Quotes are verbatim from release notes, commit subjects, or PR titles; every item links to its GitHub source. No new repositories were created in the window.</p>
+    <p><strong>Archive.</strong> All editions: <a href="index.html">index.html</a> · Latest: <a href="2026-12-18.html">2026-12-18.html</a> · Published by the Oracle Newsroom.</p>
+  </footer>
+
+</div>
+</body>
+</html>
