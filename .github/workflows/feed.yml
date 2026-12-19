@@ -1,0 +1,60 @@
+name: Feed
+
+# Rebuilds feed.xml, the Atom feed, from the editions, and commits it to main when it changed.
+# Runs only when a push or a pull request touches an edition, the index, the builder or this file.
+# The bot's own commit changes feed.xml alone, which is not among them, so it never starts a run.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "scripts/**"
+      - ".github/workflows/feed.yml"
+  pull_request:
+    paths:
+      - "*.html"
+      - "scripts/**"
+      - ".github/workflows/feed.yml"
+
+# Write access to the repository contents, for the one step that commits the rebuilt feed to main.
+# A pull request never reaches that step.
+permissions:
+  contents: write
+
+# One run at a time for a ref: two pushes to main must not both try to commit the feed.
+concurrency:
+  group: feed-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # On a push, start from the tip of main rather than from the commit that triggered the run.
+          ref: ${{ github.event_name == 'push' && 'main' || '' }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: A pull request commits the current feed
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/build_feed.py --check
+      - name: Rebuild the feed
+        if: github.event_name == 'push'
+        run: python3 scripts/build_feed.py
+      - name: Test
+        run: python3 -m unittest discover -s scripts -p "test_*.py"
+      - name: Commit the feed to main when it changed
+        if: github.event_name == 'push'
+        run: |
+          if git diff --quiet -- feed.xml; then
+            echo "feed.xml is up to date with the editions."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.xml
+          git commit -m "Rebuild feed.xml"
+          git push origin HEAD:main
+          echo "Committed the rebuilt feed.xml to main."
