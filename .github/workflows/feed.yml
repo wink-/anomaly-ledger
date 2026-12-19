@@ -37,12 +37,18 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - name: A pull request commits the current feed
+      # `--check` fails when the committed feed is not what the builder writes, and when the
+      # archive index does not link the feed: an index written again without the link is caught
+      # here, before anything is committed.
+      - name: A pull request commits the current feed and an index that links it
         if: github.event_name == 'pull_request'
         run: python3 scripts/build_feed.py --check
       - name: Rebuild the feed
         if: github.event_name == 'push'
         run: python3 scripts/build_feed.py
+      - name: The rebuilt feed is current and the index links it
+        if: github.event_name == 'push'
+        run: python3 scripts/build_feed.py --check
       - name: Test
         run: python3 -m unittest discover -s scripts -p "test_*.py"
       - name: Commit the feed to main when it changed

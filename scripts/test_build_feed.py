@@ -27,6 +27,7 @@ ATOM = "{http://www.w3.org/2005/Atom}"
 REPOSITORY = Path(__file__).resolve().parent.parent
 URL = build_feed.SITE_URL
 D1, D2, D3 = dt.date(2026, 12, 18), dt.date(2026, 12, 19), dt.date(2027, 1, 1)
+LINK = '<link rel="alternate" type="application/atom+xml" title="The Anomaly Ledger" href="feed.xml">'
 
 
 def page(lead: str, title: str = "The Anomaly Ledger — December 19, 2026", masthead: str = "",
@@ -100,6 +101,17 @@ class Sandbox(unittest.TestCase):
     def edition(self, day: dt.date, html: str) -> Path:
         path = self.root / f"{day.isoformat()}.html"
         path.write_text(html, encoding="utf-8")
+        return path
+
+    def index(self, head: str = LINK) -> Path:
+        """The archive index, with `head` in its head after the title."""
+        path = self.root / build_feed.INDEX_FILE
+        path.write_text(
+            '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<title>The Anomaly Ledger — Archive</title>\n' + head + '\n<style>a { }</style>\n</head>\n'
+            '<body><h1>The Anomaly Ledger</h1></body>\n</html>\n',
+            encoding="utf-8",
+        )
         return path
 
     def build(self, *options: str) -> tuple[int, str, str]:
@@ -272,13 +284,16 @@ class FeedTest(Sandbox):
         code, _, err = self.build()
         self.assertEqual(code, 0, err)
         self.assertEqual(list(entries(self.feed())), ["The one edition"])
-        self.assertEqual(sorted(line.removeprefix("warning: ") for line in err.splitlines()), [
-            "2026-02-30.html is named like an edition but is not a calendar date; left out",
-            "2026-13-45.html is named like an edition but is not a calendar date; left out",
+        warnings = sorted(err.splitlines())
+        self.assertEqual([line for line in warnings if "named like an edition" in line], [
+            "warning: 2026-02-30.html is named like an edition but is not a calendar date; left out",
+            "warning: 2026-13-45.html is named like an edition but is not a calendar date; left out",
         ])
+        self.assertEqual(len(warnings), 3, warnings)  # and one about the index, which here does not link the feed
 
     def test_check_mode_writes_nothing_and_says_when_the_feed_is_stale(self):
         self.edition(D2, page(lead()))
+        self.index()
         code, _, err = self.build("--check")
         self.assertEqual((code, "is missing" in err, self.output.exists()), (1, True, False), err)
         self.assertEqual(self.build()[0], 0)
@@ -306,6 +321,81 @@ class FeedTest(Sandbox):
         self.assertFalse(self.output.exists())
 
 
+class AutodiscoveryTest(Sandbox):
+    """`--check` also verifies that the archive index links the feed, so that an index written again
+    without the link is caught before it is published."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.edition(D2, page(lead()))
+        self.assertEqual(self.build()[0], 0)  # the feed is current: only the index is in question
+        self.index()
+
+    def check(self) -> tuple[int, str]:
+        code, out, err = self.build("--check")
+        return code, err or out
+
+    def test_an_index_that_links_the_feed_passes_however_the_link_is_written(self):
+        for link in (
+            LINK,
+            '<link href="feed.xml" type="application/atom+xml" rel="alternate">',  # another attribute order
+            '<link rel="alternate home" type="Application/Atom+XML" href="./feed.xml">',  # an extra rel token, a type in upper case, a dot
+            '<link REL="ALTERNATE" TYPE="APPLICATION/ATOM+XML" HREF="feed.xml">',  # names and values in upper case
+            f'<link rel="alternate" type="application/atom+xml" href="{URL}feed.xml">',  # the absolute address
+            "<link rel='alternate' type='application/atom+xml' href='feed.xml'/>",  # single quotes, an XHTML close
+            '<link rel="alternate" type="application/atom+xml; charset=utf-8" href="feed.xml">',  # a type with a parameter
+        ):
+            with self.subTest(link=link):
+                self.index(link)
+                code, said = self.check()
+                self.assertEqual((code, "links the feed" in said), (0, True), said)
+
+    def test_a_missing_index_fails_the_check(self):
+        (self.root / build_feed.INDEX_FILE).unlink()
+        code, said = self.check()
+        self.assertEqual((code, "index.html is missing" in said), (1, True), said)
+
+    def test_an_index_without_the_link_fails_the_check_and_says_what_it_needs(self):
+        self.index('<link rel="stylesheet" href="paper.css">')
+        code, said = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("does not link the feed", said)
+        self.assertIn('rel="alternate" type="application/atom+xml"', said)
+        self.assertIn('href="feed.xml"', said)
+
+    def test_a_link_that_points_somewhere_else_fails_the_check(self):
+        for link in (
+            '<link rel="alternate" type="application/rss+xml" href="feed.xml">',  # another kind of feed
+            '<link rel="stylesheet" type="application/atom+xml" href="feed.xml">',  # not the alternate
+            '<link rel="alternate" type="application/atom+xml" href="feed2.xml">',  # another file
+            '<link rel="alternate" type="application/atom+xml" href="Feed.xml">',  # another case: the site has no such file
+            '<link rel="alternate" type="application/atom+xml" href="https://wink-.github.io/anomaly-ledger/elsewhere/feed.xml">',  # another directory
+            '<link rel="alternate" type="application/atom+xml">',  # no address
+            '<link rel="alternate" type="application/atom+xml" href="https://wink-.github.io/Anomaly-Ledger/feed.xml">',  # the site's path is case-sensitive
+        ):
+            with self.subTest(link=link):
+                self.index(link)
+                self.assertEqual(self.check()[0], 1)
+
+    def test_a_link_inside_a_comment_does_not_count(self):
+        self.index(f"<!-- {LINK} -->")
+        self.assertEqual(self.check()[0], 1)
+
+    def test_building_warns_about_the_link_and_still_writes_the_feed(self):
+        (self.root / build_feed.INDEX_FILE).unlink()
+        code, _, err = self.build()
+        self.assertEqual((code, self.output.is_file(), "warning:" in err, "index.html is missing" in err),
+                         (0, True, True, True), err)
+
+    def test_the_check_reports_a_stale_feed_and_a_missing_link_together(self):
+        (self.root / build_feed.INDEX_FILE).unlink()
+        self.edition(D1, page(lead()))
+        code, said = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("is out of date", said)
+        self.assertIn("index.html is missing", said)
+
+
 class RepositoryFeedTest(unittest.TestCase):
     """This repository's own editions, and the feed committed beside them."""
 
@@ -325,6 +415,7 @@ class RepositoryFeedTest(unittest.TestCase):
             code = build_feed.main(["--check"])
         self.assertEqual(code, 0, err.getvalue() or out.getvalue())
         self.assertTrue((REPOSITORY / build_feed.FEED_FILE).is_file())
+        self.assertIsNone(build_feed.autodiscovery_problem(REPOSITORY), "the archive index links the feed")
 
 
 if __name__ == "__main__":
